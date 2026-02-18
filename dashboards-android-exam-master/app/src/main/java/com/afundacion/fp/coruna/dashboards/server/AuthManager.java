@@ -36,4 +36,8 @@ public class AuthManager {
     public boolean isLoggedIn() {
         return getSessionToken() != null;
     }
+
+    public void logout(){
+        preferences.edit().clear().apply();
+    }
 }
