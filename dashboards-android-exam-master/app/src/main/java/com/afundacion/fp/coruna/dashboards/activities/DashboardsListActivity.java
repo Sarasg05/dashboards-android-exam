@@ -5,6 +5,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ProgressBar;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -35,6 +36,7 @@ public class DashboardsListActivity extends AppCompatActivity {
     private ProgressBar progressBar;
     private RecyclerView recyclerDashboards;
     private RequestQueue queue;
+    private TextView emptyTextView;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -43,6 +45,7 @@ public class DashboardsListActivity extends AppCompatActivity {
         queue = Volley.newRequestQueue(this);
         progressBar = findViewById(R.id.progressBarDashboards);
         recyclerDashboards = findViewById(R.id.recyclerDashboards);
+        emptyTextView = findViewById(R.id.textViewEmptyDashboards);
         loadDashboards();
     }
 
@@ -55,6 +58,16 @@ public class DashboardsListActivity extends AppCompatActivity {
                     @Override
                     public void onResponse(JSONArray jsonArray) {
                         progressBar.setVisibility(View.INVISIBLE);
+
+                        if(jsonArray.length() == 0){
+                            recyclerDashboards.setVisibility(View.GONE);
+                            emptyTextView.setVisibility(View.VISIBLE);
+                            return;
+                        }else{
+                            recyclerDashboards.setVisibility(View.VISIBLE);
+                            emptyTextView.setVisibility(View.GONE);
+                        }
+
                         try {
                             List<DashboardDto> dashboardsList = new ArrayList<>();
                             for (int i = 0; i < jsonArray.length(); i++) {
