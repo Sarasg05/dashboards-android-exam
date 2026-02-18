@@ -2,6 +2,7 @@ package com.afundacion.fp.coruna.dashboards.activities;
 
 import android.content.Context;
 import android.content.DialogInterface;
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ProgressBar;
@@ -16,6 +17,7 @@ import com.afundacion.fp.coruna.dashboards.R;
 import com.afundacion.fp.coruna.dashboards.dialogs.NewQuestionDialog;
 import com.afundacion.fp.coruna.dashboards.dialogs.NewQuestionDialogListener;
 import com.afundacion.fp.coruna.dashboards.recyclerviews.QuestionsRecyclerAdapter;
+import com.afundacion.fp.coruna.dashboards.server.AuthManager;
 import com.afundacion.fp.coruna.dashboards.server.Server;
 import com.afundacion.fp.coruna.dashboards.server.dtos.QuestionDto;
 import com.android.volley.Request;
@@ -45,6 +47,14 @@ public class DashboardQuestionsActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        if (!AuthManager.getInstance(this).isLoggedIn()) {
+            Intent intent = new Intent(this, LoginOrRegisterActivity.class);
+            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            startActivity(intent);
+            return;
+        }
+
         setContentView(R.layout.activity_questions);
         queue = Volley.newRequestQueue(this);
         progressBar = findViewById(R.id.progressBarDashboardQuestions);
