@@ -55,6 +55,12 @@ public class DashboardsListActivity extends AppCompatActivity {
                     @Override
                     public void onResponse(JSONArray jsonArray) {
                         progressBar.setVisibility(View.INVISIBLE);
+
+                        if (jsonArray.length()==0){
+                            Toast.makeText(context, "No hay dashboards disponibles", Toast.LENGTH_SHORT).show();
+                            return;
+                        }
+
                         try {
                             List<DashboardDto> dashboardsList = new ArrayList<>();
                             for (int i = 0; i < jsonArray.length(); i++) {
@@ -81,7 +87,7 @@ public class DashboardsListActivity extends AppCompatActivity {
 
     private void refreshDashboardsRecyclerView(List<DashboardDto> dashboards) {
         DashboardsRecyclerAdapter adapter = new DashboardsRecyclerAdapter(dashboards);
-        adapter.setClickListener(new DashboardClickListener() {
+        adapter.setClickListener(Anew DashboardClickListener() {
             @Override
             public void onDashboardClicked(DashboardDto dashboard) {
                 Intent intent = new Intent(context, DashboardQuestionsActivity.class);

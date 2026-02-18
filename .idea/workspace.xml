@@ -4,7 +4,11 @@
     <option name="autoReloadType" value="NONE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="8830ac75-d760-484c-a76b-a16bb42182b4" name="Changes" comment="" />
+    <list default="true" id="8830ac75-d760-484c-a76b-a16bb42182b4" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dashboards-android-exam-master/app/build.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/dashboards-android-exam-master/app/build.gradle" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dashboards-android-exam-master/app/src/main/java/com/afundacion/fp/coruna/dashboards/activities/DashboardsListActivity.java" beforeDir="false" afterPath="$PROJECT_DIR$/dashboards-android-exam-master/app/src/main/java/com/afundacion/fp/coruna/dashboards/activities/DashboardsListActivity.java" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -14,6 +18,11 @@
     <option name="formatViaClangd" value="false" />
   </component>
   <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="main" />
+      </map>
+    </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="ProjectColorInfo">{
@@ -28,14 +37,19 @@
   "keyToString": {
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
     "RunOnceActivity.cidr.known.project.marker": "true",
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.readMode.enableVisualFormatting": "true",
     "cf.first.check.clang-format": "false",
     "cidr.known.project.marker": "true",
-    "git-widget-placeholder": "main",
+    "git-widget-placeholder": "tarea__1",
     "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "C:/Users/sgsar/dashboards-android-exam"
+    "last_opened_file_path": "C:/Users/sgsar/dashboard examen android/dashboards-android-exam",
+    "project.structure.last.edited": "Project",
+    "project.structure.proportion": "0.0",
+    "project.structure.side.proportion": "0.0",
+    "settings.editor.selected.configurable": "preferences.pluginManager"
   }
 }]]></component>
   <component name="TaskManager">
