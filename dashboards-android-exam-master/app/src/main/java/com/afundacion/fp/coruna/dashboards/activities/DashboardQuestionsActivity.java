@@ -2,6 +2,7 @@ package com.afundacion.fp.coruna.dashboards.activities;
 
 import android.content.Context;
 import android.content.DialogInterface;
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ProgressBar;
@@ -42,6 +43,8 @@ public class DashboardQuestionsActivity extends AppCompatActivity {
     private FloatingActionButton addQuestionButton;
     private RequestQueue queue;
 
+    private int dashboardId;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -58,12 +61,19 @@ public class DashboardQuestionsActivity extends AppCompatActivity {
             }
         });
 
+        dashboardId = getIntent().getIntExtra(INTENT_DASHBOARD_ID, -1);
+
+        if (dashboardId == -1){
+            Toast.makeText(context, "Dashboard inválido", Toast.LENGTH_SHORT).show();
+            Intent intent = new Intent(this,LoginOrRegisterActivity.class);
+            startActivity(intent);
+        }
+
         loadQuestions();
     }
 
     private void loadQuestions() {
         setLoading(true);
-        int dashboardId = getIntent().getIntExtra(INTENT_DASHBOARD_ID, -1);
         JsonObjectRequest request = new JsonObjectRequest(
                 Request.Method.GET,
                 Server.BASE_URL + "/api/v2/dashboards/" + dashboardId,
